@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thachar Decors | Interior Packages</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #b8860b;
+      --primary-dark: #8b6508;
+      --silver: #c0c0c0;
+      --gold: #d4af37;
+      --platinum: #7f8c8d;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 38px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #d1d5db;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid #9ca3af;
+    }
+
+    .hero-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    section { padding: 34px 0; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--line);
+    }
+
+    .package-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .silver { background: #e5e7eb; }
+    .gold { background: #f6e27a; }
+    .platinum { background: #cbd5e1; }
+
+    .price {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .estimator {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-box, .quote-box, .admin-box {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--line);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+    }
+
+    .quote-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #dbe3ea;
+      font-size: 15px;
+    }
+
+    .quote-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      margin-top: 12px;
+      border-top: 2px solid #111827;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .admin-section {
+      background: #e2e8f0;
+      padding: 34px 0;
+    }
+
+    .admin-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hidden { display: none; }
+
+    .success {
+      color: var(--success);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .danger {
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #25D366;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    @media (max-width: 992px) {
+      .hero, .cards, .estimator, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <h1>Thachar Decors Interior Packages</h1>
+        <p>Professional interior quotation website with Silver, Gold, and Platinum packages. Admin can change measurements, rates, and package multipliers. The estimate updates automatically.</p>
+        <a href="#estimator" class="btn btn-primary">Get Instant Estimate</a>
+        <a href="#admin" class="btn btn-outline">Admin Login</a>
+      </div>
+      <div class="hero-box">
+        <h3>Why choose us?</h3>
+        <p>✔ Premium interior presentation</p>
+        <p>✔ 3 package comparison</p>
+        <p>✔ Auto quotation calculation</p>
+        <p>✔ Admin control for prices & measurements</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Packages</h2>
+        <p>Select the best package for your home interior needs.</p>
+      </div>
+      <div class="cards" id="packageCards"></div>
+    </div>
+  </section>
+
+  <section id="estimator">
+    <div class="container estimator">
+      <div class="form-box">
+        <h3>Instant Estimate Calculator</h3>
+        <div class="grid-2">
+          <div>
+            <label>Customer Name</label>
+            <input type="text" id="customerName" placeholder="Enter customer name" />
+          </div>
+          <div>
+            <label>Mobile Number</label>
+            <input type="text" id="customerMobile" placeholder="Enter mobile number" />
+          </div>
+          <div>
+            <label>Kitchen (sq.ft)</label>
+            <input type="number" id="kitchen" min="0" value="0" />
+          </div>
+          <div>
+            <label>Wardrobe (sq.ft)</label>
+            <input type="number" id="wardrobe" min="0" value="0" />
+          </div>
+          <div>
+            <label>TV Unit (sq.ft)</label>
+            <input type="number" id="tvUnit" min="0" value="0" />
+          </div>
+          <div>
+            <label>Loft (sq.ft)</label>
+            <input type="number" id="loft" min="0" value="0" />
+          </div>
+          <div>
+            <label>Crockery Unit (sq.ft)</label>
+            <input type="number" id="crockery" min="0" value="0" />
+          </div>
+          <div>
+            <label>Package</label>
+            <select id="selectedPackage">
+              <option value="silver">Silver</option>
+              <option value="gold">Gold</option>
+              <option value="platinum">Platinum</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="calculateQuote()">Calculate Estimate</button>
+          <button class="btn" onclick="resetForm()" style="background:#e5e7eb;">Reset</button>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <h3>Quotation Summary</h3>
+        <div id="quoteDetails">
+          <p style="color:#6b7280;">Enter measurements and click calculate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-section" id="admin">
+    <div class="container">
+      <div class="section-title">
+        <h2>Admin Panel</h2>
+        <p>Login and update measurement rates and package values.</p>
+      </div>
+
+      <div class="admin-box" id="loginBox">
+        <h3>Admin Login</h3>
+        <div class="grid-2">
